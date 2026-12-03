@@ -2,6 +2,8 @@
 
 ### Multilingual Healthcare Assistant for Rural Communities
 
+**Live App:** [Arogya AI · Streamlit](https://arogyaai-wciq68dktyvbd9zcjdwzb9.streamlit.app/)
+
 Arogya AI is an AI-powered healthcare assistant designed to provide reliable and accessible health information for rural communities. The system combines WHO medical documents, Retrieval-Augmented Generation (RAG), medical utility tools, and Groq AI to deliver informative responses in multiple languages.
 
 ---
