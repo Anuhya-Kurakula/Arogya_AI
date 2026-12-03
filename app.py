@@ -110,42 +110,6 @@ with st.sidebar:
                 st.session_state.selected_question = q
 
 
-    # Telugu
-    with st.expander("🇮🇳 Telugu Questions"):
-
-        telugu_questions = [
-
-            "డెంగ్యూ లక్షణాలు ఏమిటి?",
-            "మధుమేహం అంటే ఏమిటి?",
-            "జ్వరం ఎందుకు వస్తుంది?",
-            "రక్తపోటు అంటే ఏమిటి?",
-            "మలేరియా లక్షణాలు ఏమిటి?",
-            "నీరు ఎంత తాగాలి?"
-        ]
-
-        for q in telugu_questions:
-
-            if st.button(q, key="te_" + q, use_container_width=True):
-                st.session_state.selected_question = q
-
-
-    # Hindi
-    with st.expander("🇮🇳 Hindi Questions"):
-
-        hindi_questions = [
-
-            "डायबिटीज के लक्षण क्या हैं?",
-            "बुखार क्यों आता है?",
-            "डेंगू क्या है?",
-            "मलेरिया के लक्षण क्या हैं?"
-        ]
-
-        for q in hindi_questions:
-
-            if st.button(q, key="hi_" + q, use_container_width=True):
-                st.session_state.selected_question = q
-
-
     st.markdown("---")
 
     uploaded_files = st.file_uploader(

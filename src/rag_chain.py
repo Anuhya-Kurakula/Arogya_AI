@@ -1,7 +1,5 @@
 import re
 
-from deep_translator import GoogleTranslator, MyMemoryTranslator
-
 from src.retriever import get_retriever
 from tools.medical_tools import check_medical_tools
 
@@ -10,36 +8,6 @@ _STOPWORDS = {
     "and", "or", "how", "why", "when", "where", "which", "who", "do", "does",
     "can", "could", "should", "would", "with", "about", "from", "by", "at",
 }
-
-
-def _detect_language(text):
-    """Detect common Indian/non-ASCII script language codes, defaulting to 'en'."""
-    if re.search(r"[\u0c00-\u0c7f]", text):
-        return "te"
-    if re.search(r"[\u0900-\u097f]", text):
-        return "hi"
-    if re.search(r"[^\x00-\x7f]", text):
-        return "auto"
-    return "en"
-
-
-def _translate(text, source, target):
-    """Translate text without an API key; falls back to MyMemoryTranslator on rate limit."""
-    try:
-        res = GoogleTranslator(source=source, target=target).translate(text)
-        if res:
-            return res
-    except Exception as e:
-        print("GoogleTranslator Error:", e)
-    try:
-        src = "en-GB" if source == "en" else source
-        tgt = "en-GB" if target == "en" else target
-        res = MyMemoryTranslator(source=src, target=tgt).translate(text[:450])
-        if res:
-            return res
-    except Exception as e:
-        print("MyMemoryTranslator Error:", e)
-    return text
 
 
 def _extract_relevant_sentences(question, docs, max_sentences=3):
@@ -59,7 +27,6 @@ def _extract_relevant_sentences(question, docs, max_sentences=3):
             sent = sent.strip()
             if len(sent) < 20 or sent.endswith("?") or sent in seen:
                 continue
-            # Skip numeric table rows
             if sum(c.isdigit() for c in sent) > len(sent) * 0.3:
                 continue
             seen.add(sent)
@@ -78,17 +45,12 @@ def _extract_relevant_sentences(question, docs, max_sentences=3):
 
 
 def ask_question(question):
-    lang = _detect_language(question)
-    en_question = _translate(question, lang, "en") if lang != "en" else question
 
     # Medical tools first (e.g., BMI calculator, dosage, etc.)
     try:
-        tool_response = check_medical_tools(en_question)
+        tool_response = check_medical_tools(question)
         if tool_response:
-            result = f"⚕ Medical Tool\n\n{tool_response}"
-            if lang not in ("en", "auto"):
-                return _translate(result, "en", lang)
-            return result
+            return f"⚕ Medical Tool\n\n{tool_response}"
 
     except Exception as e:
         print("Tool Error:", e)
@@ -96,19 +58,14 @@ def ask_question(question):
     # WHO PDFs (pure extractive document retrieval, no LLM/API key required)
     try:
         retriever = get_retriever()
-        docs = retriever.invoke(en_question)
+        docs = retriever.invoke(question)
 
         if docs:
-            answer = _extract_relevant_sentences(en_question, docs, max_sentences=3)
+            answer = _extract_relevant_sentences(question, docs, max_sentences=3)
             if answer:
-                if lang not in ("en", "auto"):
-                    return _translate(answer, "en", lang)
                 return answer
 
     except Exception as e:
         print("RAG Error:", e)
 
-    not_found = "📄 No matching information found in the indexed documents. Please upload and index WHO PDF documents in the sidebar first."
-    if lang not in ("en", "auto"):
-        return _translate(not_found, "en", lang)
-    return not_found
+    return "📄 No matching information found in the indexed documents. Please upload and index WHO PDF documents in the sidebar first."
