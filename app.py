@@ -41,42 +41,6 @@ with st.sidebar:
     st.title("🌿 Arogya AI")
     st.caption("Healthcare Assistant for Rural Communities")
 
-    # Telugu
-    with st.expander("🇮🇳 Telugu Questions"):
-
-        telugu_questions = [
-
-            "డెంగ్యూ లక్షణాలు ఏమిటి?",
-            "మధుమేహం అంటే ఏమిటి?",
-            "జ్వరం ఎందుకు వస్తుంది?",
-            "రక్తపోటు అంటే ఏమిటి?",
-            "మలేరియా లక్షణాలు ఏమిటి?",
-            "నీరు ఎంత తాగాలి?"
-        ]
-
-        for q in telugu_questions:
-
-            if st.button(q, key="te_" + q, use_container_width=True):
-                st.session_state.selected_question = q
-
-
-    # Hindi
-    with st.expander("🇮🇳 Hindi Questions"):
-
-        hindi_questions = [
-
-            "डायबिटीज के लक्षण क्या हैं?",
-            "बुखार क्यों आता है?",
-            "डेंगू क्या है?",
-            "मलेरिया के लक्षण क्या हैं?"
-        ]
-
-        for q in hindi_questions:
-
-            if st.button(q, key="hi_" + q, use_container_width=True):
-                st.session_state.selected_question = q
-
-
     st.markdown("---")
 
     st.subheader("💡 Example Questions")
@@ -197,42 +161,6 @@ with st.sidebar:
         st.success("PDFs uploaded successfully")
 
 
-    # Telugu
-    with st.expander("🇮🇳 Telugu Questions"):
-
-        telugu_questions = [
-
-            "డెంగ్యూ లక్షణాలు ఏమిటి?",
-            "మధుమేహం అంటే ఏమిటి?",
-            "జ్వరం ఎందుకు వస్తుంది?",
-            "రక్తపోటు అంటే ఏమిటి?",
-            "మలేరియా లక్షణాలు ఏమిటి?",
-            "నీరు ఎంత తాగాలి?"
-        ]
-
-        for q in telugu_questions:
-
-            if st.button(q, key="te_" + q, use_container_width=True):
-                st.session_state.selected_question = q
-
-
-    # Hindi
-    with st.expander("🇮🇳 Hindi Questions"):
-
-        hindi_questions = [
-
-            "डायबिटीज के लक्षण क्या हैं?",
-            "बुखार क्यों आता है?",
-            "डेंगू क्या है?",
-            "मलेरिया के लक्षण क्या हैं?"
-        ]
-
-        for q in hindi_questions:
-
-            if st.button(q, key="hi_" + q, use_container_width=True):
-                st.session_state.selected_question = q
-
-
     st.markdown("---")
 
     if st.button("🔄 Create Vector Database"):
@@ -244,42 +172,6 @@ with st.sidebar:
             create_vector_db(chunks)
 
         st.success("Vector Database Created")
-
-
-    # Telugu
-    with st.expander("🇮🇳 Telugu Questions"):
-
-        telugu_questions = [
-
-            "డెంగ్యూ లక్షణాలు ఏమిటి?",
-            "మధుమేహం అంటే ఏమిటి?",
-            "జ్వరం ఎందుకు వస్తుంది?",
-            "రక్తపోటు అంటే ఏమిటి?",
-            "మలేరియా లక్షణాలు ఏమిటి?",
-            "నీరు ఎంత తాగాలి?"
-        ]
-
-        for q in telugu_questions:
-
-            if st.button(q, key="te_" + q, use_container_width=True):
-                st.session_state.selected_question = q
-
-
-    # Hindi
-    with st.expander("🇮🇳 Hindi Questions"):
-
-        hindi_questions = [
-
-            "डायबिटीज के लक्षण क्या हैं?",
-            "बुखार क्यों आता है?",
-            "डेंगू क्या है?",
-            "मलेरिया के लक्षण क्या हैं?"
-        ]
-
-        for q in hindi_questions:
-
-            if st.button(q, key="hi_" + q, use_container_width=True):
-                st.session_state.selected_question = q
 
 
     st.markdown("---")
